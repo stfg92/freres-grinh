@@ -5,23 +5,26 @@
 <title>Les épreuves des frères Grinh</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--
-  Adresse directe du jeu sur itch.io.
-  Si elle change après une mise à jour, remplace-la aux TROIS endroits
-  ci-dessous (lignes "refresh", "JEU" et le lien "Clique ici"), puis Commit + Push.
+  Le jeu est affiché avec le lecteur officiel d'itch.io (embed).
+  Le numéro 21517978 est celui du fichier du jeu sur itch.
+  S'il change après une mise à jour, remplace-le dans la ligne "src" ci-dessous, puis Commit + Push.
 -->
-<meta http-equiv="refresh" content="0; url=https://html-classic.itch.zone/html/21517978-2743752/index.html">
-<script>
-  var JEU = "https://html-classic.itch.zone/html/21517978-2743752/index.html";
-  window.location.replace(JEU);
-</script>
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-         background: #07081A; color: #E8ECFF; font-family: monospace; font-size: 18px; text-align: center; }
-  a { color: #00E0FF; }
+  html, body { margin: 0; height: 100%; background: #07081A; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #secours { position: fixed; left: 0; right: 0; bottom: 6px; text-align: center; font: 12px monospace;
+             color: #A9B0D9; z-index: -1; }
+  #secours a { color: #00E0FF; }
 </style>
 </head>
 <body>
-<p>Chargement des épreuves des frères Grinh…<br><br>
-<a href="https://html-classic.itch.zone/html/21517978-2743752/index.html">Clique ici si le jeu ne s'ouvre pas.</a></p>
+<p id="secours">Le jeu ne s'affiche pas ? <a href="https://retrogamingstfg.itch.io/les-epreuves-des-freres-grinh">Joue sur itch.io</a></p>
+<iframe id="jeu" src="https://itch.io/embed-upload/21517978?color=07081A"
+        allow="autoplay; fullscreen; gamepad" allowfullscreen
+        title="Les épreuves des frères Grinh"></iframe>
+<script>
+  var jeu = document.getElementById("jeu");
+  jeu.addEventListener("load", function () { jeu.focus(); });
+</script>
 </body>
 </html>
